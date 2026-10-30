@@ -1,0 +1,41 @@
+{
+  "name": "homebridge-jahreszeiten",
+  "displayName": "Jahreszeiten & Monate",
+  "version": "1.0.0",
+  "description": "Zeigt die aktuelle Jahreszeit und den aktuellen Monat als Kacheln in Apple Home – automatisch nach Kalender, wahlweise als Schalter oder Sensor.",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "Benjamin Brozio (https://github.com/bbro146)",
+  "homepage": "https://github.com/bbro146/homebridge-jahreszeiten#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bbro146/homebridge-jahreszeiten.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bbro146/homebridge-jahreszeiten/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "homekit",
+    "jahreszeiten",
+    "seasons",
+    "months",
+    "monate",
+    "calendar"
+  ],
+  "engines": {
+    "node": "^18.20.4 || ^20.15.1 || ^22 || ^24",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "files": [
+    "index.js",
+    "lib/",
+    "config.schema.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/calendar.test.js"
+  }
+}

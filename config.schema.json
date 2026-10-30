@@ -1,0 +1,122 @@
+{
+  "pluginAlias": "Jahreszeiten",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "Zeigt die aktuelle Jahreszeit und den aktuellen Monat als einzelne Kacheln in Apple Home. Die Umschaltung erfolgt automatisch nach Datum und Uhrzeit.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Jahreszeiten",
+        "required": true
+      },
+      "showSeasons": {
+        "title": "Jahreszeiten anzeigen (4 Kacheln)",
+        "type": "boolean",
+        "default": true
+      },
+      "showMonths": {
+        "title": "Monate anzeigen (12 Kacheln)",
+        "type": "boolean",
+        "default": true
+      },
+      "displayType": {
+        "title": "Darstellung (Standard)",
+        "type": "string",
+        "default": "switch",
+        "oneOf": [
+          { "title": "Schalter", "enum": ["switch"] },
+          { "title": "Kontaktsensor", "enum": ["contact"] },
+          { "title": "Anwesenheitssensor", "enum": ["occupancy"] },
+          { "title": "Bewegungssensor", "enum": ["motion"] }
+        ]
+      },
+      "seasonsDisplayType": {
+        "title": "Darstellung Jahreszeiten (optional, überschreibt Standard)",
+        "type": "string",
+        "oneOf": [
+          { "title": "Schalter", "enum": ["switch"] },
+          { "title": "Kontaktsensor", "enum": ["contact"] },
+          { "title": "Anwesenheitssensor", "enum": ["occupancy"] },
+          { "title": "Bewegungssensor", "enum": ["motion"] }
+        ]
+      },
+      "monthsDisplayType": {
+        "title": "Darstellung Monate (optional, überschreibt Standard)",
+        "type": "string",
+        "oneOf": [
+          { "title": "Schalter", "enum": ["switch"] },
+          { "title": "Kontaktsensor", "enum": ["contact"] },
+          { "title": "Anwesenheitssensor", "enum": ["occupancy"] },
+          { "title": "Bewegungssensor", "enum": ["motion"] }
+        ]
+      },
+      "seasonMode": {
+        "title": "Jahreszeiten-Berechnung",
+        "type": "string",
+        "default": "meteorological",
+        "oneOf": [
+          { "title": "Meteorologisch (1. März / 1. Juni / 1. Sept. / 1. Dez.)", "enum": ["meteorological"] },
+          { "title": "Astronomisch (Tagundnachtgleichen & Sonnenwenden, minutengenau)", "enum": ["astronomical"] }
+        ]
+      },
+      "hemisphere": {
+        "title": "Halbkugel",
+        "type": "string",
+        "default": "north",
+        "oneOf": [
+          { "title": "Nordhalbkugel", "enum": ["north"] },
+          { "title": "Südhalbkugel", "enum": ["south"] }
+        ]
+      },
+      "timezone": {
+        "title": "Zeitzone",
+        "type": "string",
+        "default": "Europe/Berlin",
+        "placeholder": "Europe/Berlin",
+        "description": "IANA-Zeitzone. Wichtig bei Docker, da Container oft auf UTC laufen. Leer = Systemzeit."
+      },
+      "contactActiveState": {
+        "title": "Kontaktsensor: aktive Kachel wird angezeigt als",
+        "type": "string",
+        "default": "open",
+        "condition": {
+          "functionBody": "return model.displayType === 'contact' || model.seasonsDisplayType === 'contact' || model.monthsDisplayType === 'contact';"
+        },
+        "oneOf": [
+          { "title": "Offen (hervorgehoben in Apple Home)", "enum": ["open"] },
+          { "title": "Geschlossen", "enum": ["closed"] }
+        ]
+      },
+      "language": {
+        "title": "Sprache der Kachelnamen",
+        "type": "string",
+        "default": "de",
+        "oneOf": [
+          { "title": "Deutsch", "enum": ["de"] },
+          { "title": "English", "enum": ["en"] }
+        ]
+      }
+    }
+  },
+  "layout": [
+    "name",
+    {
+      "type": "flex",
+      "flex-flow": "row wrap",
+      "items": ["showSeasons", "showMonths"]
+    },
+    {
+      "type": "fieldset",
+      "title": "Darstellung",
+      "items": ["displayType", "seasonsDisplayType", "monthsDisplayType", "contactActiveState"]
+    },
+    {
+      "type": "fieldset",
+      "title": "Kalender",
+      "items": ["seasonMode", "hemisphere", "timezone", "language"]
+    }
+  ]
+}
